@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jungle Chess Online</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Dou Shou Qi · Cờ thú online</p>
+        <h1>Jungle Chess Online</h1>
+        <p class="subtitle">Tạo phòng, gửi link cho bạn bè và chơi trực tiếp theo lượt.</p>
+      </div>
+      <div class="join-card">
+        <label>
+          Tên của bạn
+          <input id="playerName" maxlength="30" placeholder="Ví dụ: Kira" autocomplete="name" />
+        </label>
+        <label>
+          Mã phòng
+          <input id="roomInput" maxlength="24" placeholder="Để trống để tạo phòng mới" />
+        </label>
+        <button id="joinBtn">Vào phòng</button>
+      </div>
+    </section>
+
+    <section id="gameArea" class="game-area hidden">
+      <aside class="panel left-panel">
+        <div class="room-box">
+          <p class="eyebrow">Phòng</p>
+          <div class="room-line">
+            <strong id="roomCode">----</strong>
+            <button id="copyLinkBtn" class="small-btn">Copy link</button>
+          </div>
+          <p id="mySide" class="muted">Đang kết nối...</p>
+        </div>
+
+        <div class="status-card">
+          <h2 id="statusText">Ván mới</h2>
+          <p id="playerText" class="muted"></p>
+          <button id="resetBtn">Ván mới</button>
+        </div>
+
+        <div class="rules">
+          <h3>Luật nhanh</h3>
+          <ul>
+            <li>Đỏ đi trước. Ăn quân bằng quân có bậc lớn hơn hoặc bằng.</li>
+            <li>Chuột ăn được Voi; Voi không ăn được Chuột.</li>
+            <li>Chuột xuống nước được. Hổ/Sư tử nhảy qua sông nếu không có Chuột chắn.</li>
+            <li>Không được vào hang của mình. Vào hang đối phương là thắng.</li>
+            <li>Quân đứng trong bẫy đối phương sẽ bị xem như bậc 0.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div id="board" class="board" aria-label="Bàn cờ Jungle Chess"></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <h3>Lịch sử nước đi</h3>
+        <ol id="moveLog" class="move-log"></ol>
+      </aside>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
